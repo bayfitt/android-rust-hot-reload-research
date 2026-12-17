@@ -5,6 +5,9 @@ behavior while preserving state and avoiding repeated APK installs. It covers
 Dioxus/Subsecond, a versioned native library, and a fixed Rust host with `wgpu`,
 WGSL, and HVM2/Bend interaction nets.
 
+For an app that also embeds its transport, see the companion
+[review of Rust peer-to-peer networking for Android](android-p2p-networking.md).
+
 **Conclusion.** For an existing Android app with Rust JNI and WebView, keep
 its Android and media shell. Reload UI assets during development and prove
 Subsecond in a small, isolated ARM64 debug app before integrating it at a
