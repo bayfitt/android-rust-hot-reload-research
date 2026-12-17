@@ -1,0 +1,5 @@
+rustc 1.99.1 (58cf8f9c3 2026-10-13)
+Backend Vulkan · Cpu · llvmpipe (LLVM 19.1.7, 256 bits)
+Counter after initial shader = 1
+Counter after compatible replacement = 11
+Incompatible binding rejected, counter after the next valid dispatch = 21
