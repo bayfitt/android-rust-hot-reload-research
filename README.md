@@ -186,6 +186,38 @@ author-reported. [HVM2 example](https://github.com/HigherOrderCO/HVM2/blob/65427
 
 ## Decision and device acceptance test
 
+### Native prototyping with Makepad
+
+Makepad's December 2026 source includes a native visual editing loop built
+around Relax. Run a desktop example under `makepad run --ahead`, then use
+`Shift+F10` to annotate a running window. Its request files include a
+screenshot, comments, and widget paths where the picker can resolve them.
+An attached coding agent edits source and writes status back. Relax applies
+compatible Rust edits. Changes to type layouts or the Cargo dependency graph
+can require a relaunch. Android patch latency and end-to-end edit time still
+require device measurements. [Makepad live AI workflow](https://github.com/makepad/makepad/blob/15cf31c3a0f67f762acf7c382b8322554b6415d3/docs/agents/live-ai-workflow.md) ·
+[Android build tooling](https://github.com/makepad/makepad/tree/15cf31c3a0f67f762acf7c382b8322554b6415d3/tools/cargo_makepad/src/android)
+
+Use that native loop for a new custom GPU interface. Wasmtime and WIT add a
+useful boundary when the app actually needs replaceable plug-ins. A swap
+still needs compilation or AOT preparation, instantiation, a health check,
+and an explicit state handoff. Keep state in the host or define a versioned
+migration, bound plug-in time and memory, and switch instances after validation.
+Wasmtime describes its Android support as less tested than its primary
+desktop targets. [Wasmtime plug-in example](https://docs.wasmtime.dev/wasip2-plugins.html) ·
+[Platform support](https://docs.wasmtime.dev/stability-platform-support.html)
+
+For a recording app that already has WebView controls, serve the same HTML
+and CSS in a desktop development preview and attach exact source locations
+to clicked elements. Keep camera and codec surfaces with Android. Hardware
+codecs handle video compression and decompression. GPU passes earn their
+cost when they do actual scaling, color conversion, compositing, or effects.
+Measure codec choice and sustained performance on the phone. A surface
+input avoids application-side Java or Rust pixel copies, while the device's
+driver and compositor determine the underlying buffer path.
+[Android MediaCodec surface API](https://developer.android.com/reference/android/media/MediaCodec#createInputSurface()) ·
+[Android codec capabilities](https://developer.android.com/reference/android/media/MediaCodecInfo#isHardwareAccelerated())
+
 1. Keep the existing Android shell, capture stack, and Rust peer transport.
    Reload UI assets through an isolated development path first.
 2. Install a small Dioxus/Subsecond ARM64 debug APK once. Record its installed
